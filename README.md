@@ -3,11 +3,11 @@
 ## Project Overview
 
 A cybersecurity tool that analyzes file transfer records,
-identifies potentially suspicious activity, and generates
+identifies potentially suspicious behavior, and generates
 human-readable security incident reports.
 
-The project combines Python, Bash, awk, grep, and standard
-Linux command-line utilities.
+The project combines Python, Bash, awk, grep, and Linux
+command-line utilities.
 
 ## Detection Rules
 
@@ -15,8 +15,8 @@ Linux command-line utilities.
 - Three or more transfers exceeding 30 MB each between
   the same source and destination within 10 minutes.
 - Related suspicious transfers are merged into incidents.
-- Detection thresholds and time windows are configurable.
-- Invalid records are skipped without interrupting execution.
+- Configurable detection thresholds and time windows.
+- Invalid records are skipped without crashing.
 - Normal behavior baselines provide context only.
 
 ## Team Responsibilities
@@ -28,23 +28,39 @@ Linux command-line utilities.
 | Person 3 | Transfer Analysis and Configuration | Python | 3, 8 |
 | Person 4 | Reporting, Integration and Testing | Python, Bash | 7, 10 |
 
-## Individual Instructions
+## Individual Workspaces
 
-- [Person 1 - Cybersecurity](README_PERSON_1_CYBERSECURITY.md)
-- [Person 2 - Data Processing](README_PERSON_2_DATA_PROCESSING.md)
-- [Person 3 - Transfer Analysis](README_PERSON_3_TRANSFER_ANALYSIS.md)
-- [Person 4 - Integration](README_PERSON_4_INTEGRATION.md)
+Each team member has a dedicated directory containing
+implementation files, tests, and individual instructions.
 
-## Architecture
+- [Person 1 - Cybersecurity](person1/README.md)
+- [Person 2 - Data Processing](person2/README.md)
+- [Person 3 - Transfer Analysis](person3/README.md)
+- [Person 4 - Integration](person4/README.md)
 
-1. Python reads and validates the input records.
-2. Python groups transfers and constructs sliding windows.
-3. Bash performs baseline analysis and threat detection.
-4. Bash correlates suspicious transfers into incidents.
-5. Python generates the final report.
+## Project Architecture
+
+    Raw Transfer Logs
+            |
+            v
+    person2/ - Parsing and Validation
+            |
+            v
+    person3/ - Grouping and Sliding Windows
+            |
+            v
+    person1/ - Cybersecurity Detection
+            |
+            v
+    person4/ - Reporting and Integration
+            |
+            v
+    Security Incident Report
 
 Python and Bash exchange structured TSV records.
-Python executes Bash scripts through subprocess.
+Python executes Bash scripts using subprocess.
+
+See [INTERFACE.md](INTERFACE.md) for shared module interfaces.
 
 ## Technologies
 
@@ -57,7 +73,9 @@ Python executes Bash scripts through subprocess.
 - uniq
 - Git and GitHub
 
-## Setup
+## Installation
+
+Run from the repository root:
 
     python3 -m venv .venv
     source .venv/bin/activate
@@ -65,24 +83,31 @@ Python executes Bash scripts through subprocess.
 
 ## Planned Usage
 
-    python3 main.py data/transfers.csv
+    python3 -m person4.main data/transfers.csv
 
-Final execution instructions will be added after implementation.
+The application is currently under development.
+
+## Git Branches
+
+| Member | Branch |
+|--------|--------|
+| Person 1 | feature/cybersecurity |
+| Person 2 | feature/data-processing |
+| Person 3 | feature/transfer-analysis |
+| Person 4 | feature/integration |
 
 ## Collaboration Rules
 
-- Each member works on their assigned branch.
-- Each member tests and documents their own modules.
-- Shared data formats must be agreed upon before implementation.
-- Changes are merged into main through pull requests.
+- Each member works in their assigned directory.
+- Each member works on their assigned Git branch.
+- Each member tests and documents their own implementation.
+- Shared interfaces must be agreed upon by the team.
+- Changes are merged through pull requests.
 - Confidential transfer logs must not be uploaded.
 
 ## Compatibility
 
-The project should support Linux and macOS.
-
-Bash scripts should avoid platform-specific commands
-unless compatible alternatives are provided.
+The project should support macOS and Linux.
 
 ## Project Status
 

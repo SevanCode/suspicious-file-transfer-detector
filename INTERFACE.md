@@ -76,12 +76,12 @@ Requirements:
 
 Proposed script interfaces:
 
-bash baseline.sh transfers.tsv
+bash person1/baseline.sh transfers.tsv
 
-bash detector.sh transfers.tsv windows.tsv \
+bash person1/detector.sh transfers.tsv windows.tsv \
     LARGE_BYTES REPEATED_BYTES MIN_COUNT
 
-bash incidents.sh suspicious.tsv MERGE_GAP_SECONDS
+bash person1/incidents.sh suspicious.tsv MERGE_GAP_SECONDS
 
 Scripts produce structured output through stdout.
 Errors and diagnostic messages use stderr.
@@ -98,3 +98,19 @@ Errors and diagnostic messages use stderr.
 
 These interfaces are proposals and should be finalized
 after examining the professor's sample files and answer key.
+
+## Directory Organization
+
+- person1/ contains the Bash cybersecurity engine.
+- person2/ contains Python parsing and validation.
+- person3/ contains Python sliding windows and configuration.
+- person4/ contains Python reporting and integration.
+
+Run documented commands from the repository root.
+
+Use package-qualified imports for Python modules.
+
+Person 4 should resolve Bash script paths relative to
+the repository root when using subprocess.
+
+Each person's tests are stored in their own tests directory.
