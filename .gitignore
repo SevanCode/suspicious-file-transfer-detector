@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDEs
+.idea/
+.vscode/
+
+# Environment variables
+.env
+
+# Generated reports
+reports/
+output/
+
+# Intermediate files
+transfers.tsv
+windows.tsv
+suspicious.tsv
+incidents.tsv
+
+# Private transfer logs
+data/*
+!data/.gitkeep
